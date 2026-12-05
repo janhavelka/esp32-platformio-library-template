@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing yet
 
 ### Fixed
+- CI, README and CONTRIBUTING now use the renamed PlatformIO environments (`cli_esp32s3`, `cli_esp32s2`, `compile_only_esp32s3`, `compile_only_esp32s2`); the old `ex_*` names no longer exist, so every CI build failed.
 - Nothing yet
 
 ### Security

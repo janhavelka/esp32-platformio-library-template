@@ -12,18 +12,18 @@ git clone https://github.com/YOUR_USERNAME/esp32-platformio-library-template.git
 cd esp32-platformio-library-template
 
 # Build for ESP32-S3
-pio run -e ex_cli_s3
+pio run -e cli_esp32s3
 
 # Upload and monitor
-pio run -e ex_cli_s3 -t upload && pio device monitor -e ex_cli_s3
+pio run -e cli_esp32s3 -t upload && pio device monitor -e cli_esp32s3
 ```
 
 ## Supported Targets
 
 | Board                    | Environment       | Notes                    |
 | ------------------------ | ----------------- | ------------------------ |
-| ESP32-S3-MINI-1U-N4R2    | `ex_cli_s3`       | PSRAM enabled            |
-| ESP32-S2-MINI-2-N4       | `ex_cli_s2`       | No PSRAM                 |
+| ESP32-S3-MINI-1U-N4R2    | `cli_esp32s3`     | PSRAM enabled            |
+| ESP32-S2-MINI-2-N4       | `cli_esp32s2`     | No PSRAM                 |
 
 ## Versioning
 
@@ -179,11 +179,11 @@ This library follows embedded best practices:
 
 ```bash
 # Compile-only skeleton (S3)
-pio run -e ex_compile_only_s3
+pio run -e compile_only_esp32s3
 
 # CLI example (S2)
-pio run -e ex_cli_s2 -t upload
-pio device monitor -e ex_cli_s2
+pio run -e cli_esp32s2 -t upload
+pio device monitor -e cli_esp32s2
 ```
 
 ## Versioning Policy

@@ -24,6 +24,8 @@ You are a professional embedded software engineer working on production-grade ES
 
 This repository is a SINGLE reusable library template designed to scale across multiple embedded projects:
 
+Use the [driver reuse guide](README.md#reusing-a-driver-across-firmware-projects) before adding another implementation. Keep the driver and its regression cases together. Firmware owns shared buses and product policy.
+
 ### Folder Structure (Mandatory)
 
 ```
@@ -173,9 +175,9 @@ struct Config {
 
 ### I2C/SPI Sensors
 - **Architecture:** Short transactions in `tick()`
-- **Shared bus:** Abstract bus ownership if multiple devices
+- **Shared bus:** Use the application's existing bus owner for all devices on that bus.
 - **Timeouts:** Hardware timeout + software deadline
-- **Error handling:** Retry logic with exponential backoff
+- **Error handling:** Report failure and partial effects. The owner may retry only when the operation is safe to repeat.
 
 ### SD Card Logging
 - **Architecture:** Buffered writes + periodic flush

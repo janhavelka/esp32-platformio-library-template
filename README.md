@@ -224,12 +224,27 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/):
 
 This template is designed to scale across diverse embedded projects. When adding new functionality:
 
+### Reusing a driver across firmware projects
+
+Before implementing a device or a protocol, look for an existing driver
+with a real caller and a failure test. Keep matching behavior and that
+test in one library. Adapt only the board or transport boundary. For
+example, a sensor library can decode a reply while each application
+supplies access to its own bus. Add a shared helper when two callers
+need the same result and failure behavior.
+
+Fix common bugs at the source. Record the failing input, publish the
+corrected revision through the usual release process and update each
+consumer independently. If a project embeds source, record its revision,
+license and local patches. Replay the case through each adapter when
+refreshing the copy. A build should work without a sibling checkout.
+
 ### Device Integration Patterns
 
 **RS485/Modbus:**
 - Use transaction-based state machine (Idle → Tx → Rx → Done)
 - Implement inter-character and frame timeouts via deadlines
-- Optional: RX drain task for high-throughput scenarios
+- Share one bus owner across addressed devices. Let the binding declare which operations can be repeated safely.
 
 **GSM Modems / AT Commands:**
 - Command queue with retry logic and per-command timeouts
@@ -248,8 +263,8 @@ This template is designed to scale across diverse embedded projects. When adding
 
 **I2C/SPI Sensors:**
 - Short transactions in tick(), avoid long bus holds
-- Implement timeout + retry with exponential backoff
-- Abstract shared bus ownership if multiple devices
+- Return transport errors and any partial result to the owner.
+- Keep deadlines, retry decisions and recovery in one place per bus.
 
 **SD Card Logging:**
 - Buffer writes in RAM, flush periodically or on demand

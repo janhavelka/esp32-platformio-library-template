@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Guidance for maintaining one driver across independently updated firmware projects.
 - Initial library template structure
 - `begin(Config) -> Status`, `tick(now_ms)`, `end()` API pattern
 - Status/Err type with static error messages
